@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* splitter — design tokens
+   Two registers (dark + light). One accent. Two type families. */
+
+:root {
+  --bg:        #0A0A0A;
+  --bg-raise:  #131312;
+  --bg-sink:   #060605;
+  --line:      #262524;
+  --line-soft: #1B1A19;
+  --fg:        #ECE9E3;
+  --fg-muted:  #8C887F;
+  --fg-faint:  #595650;
+  --accent:    #CC7C5E;
+  --accent-ink:#0A0A0A;
+  --accent-dim:#7A4B39;
+  --good:      #6FA88C;
+  --bad:       #C76B5A;
+
+  --serif: "Newsreader", Georgia, serif;
+  --sans:  "Geist", "Schibsted Grotesk", system-ui, sans-serif;
+
+  --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
+  --maxw: 1180px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-register="light"] {
+  --bg:        #F7F5F0;
+  --bg-raise:  #FFFFFF;
+  --bg-sink:   #EFEBE3;
+  --line:      #DAD5CA;
+  --line-soft: #E7E2D8;
+  --fg:        #1A1916;
+  --fg-muted:  #6B665C;
+  --fg-faint:  #A39E92;
+  --accent:    #B45F40;
+  --accent-ink:#FFFFFF;
+  --accent-dim:#D8A892;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  transition: background 240ms var(--ease), color 240ms var(--ease);
+}
+
+#root { min-height: 100vh; }
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+.tnum { font-variant-numeric: tabular-nums; }
+.mono-data { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+
+.frame { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--s5); }
+.rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+.btn {
+  font-family: var(--sans);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background 160ms var(--ease), color 160ms var(--ease);
+}
+.btn:hover { border-color: var(--fg-faint); }
+.btn:disabled { color: var(--fg-faint); cursor: not-allowed; border-color: var(--line-soft); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+.btn-primary:hover { background: #d98a6c; border-color: #d98a6c; }
+[data-register="light"] .btn-primary:hover { background: #a4543a; border-color: #a4543a; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.kbd {
+  font-family: var(--sans);
+  font-size: 11px;
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  color: var(--fg-muted);
+  border-radius: 3px;
+}
+
+/* entrance animations — content is ALWAYS visible (opacity:1). Only a small
+   transform animates, gated on .anim being added to <html> from JS. */
+.rise, .fade { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.anim .rise { animation: rise 520ms var(--ease) both; }
+  @keyframes rise { from { transform: translateY(10px); } to { transform: none; } }
+}
+
+/* indeterminate progress sweep */
+.indet { background: var(--line-soft); overflow: hidden; }
+.indet::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 32%;
+  background: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .indet::after { animation: sweep 1.15s var(--ease) infinite; }
+  @keyframes sweep { 0% { left: -34%; } 100% { left: 102%; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .indet::after { left: 0; width: 40%; }
+}
+
+.logwell::-webkit-scrollbar { width: 8px; height: 8px; }
+.logwell::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+.logwell::-webkit-scrollbar-track { background: transparent; }

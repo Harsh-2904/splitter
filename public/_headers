@@ -1,0 +1,14 @@
+# Netlify / Cloudflare Pages header rules (copied to dist/ on build).
+# Production equivalent of the dev headers in vite.config.ts. Without these the
+# model + worker silently fail to load. See CLAUDE.md "Locked architecture decisions".
+
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+
+# ONNX Runtime wasm/mjs assets — the threaded worker loads these from a Blob
+# (opaque) origin, so they must be CORS- and CORP-permissive.
+/ort-v2/*
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
